@@ -1,6 +1,7 @@
 #include "mainwindow.hpp"
 
 #include <QDebug>
+#include <QJsonArray>
 #include <QTabWidget>
 #include <QVBoxLayout>
 
@@ -57,10 +58,19 @@ void MainWindow::onError(const QString& message)
 
 void MainWindow::routeResponse(const QJsonObject& payload)
 {
-    if (payload.contains("books"))
+    if (payload.contains("books")) {
         m_booksTab->onResponse(payload);
-    else if (payload.contains("readers"))
+        QVector<QJsonObject> books;
+        for (const auto& v : payload.value("books").toArray())
+            books.append(v.toObject());
+        m_loansTab->setBooks(books);
+    } else if (payload.contains("readers")) {
         m_readersTab->onResponse(payload);
-    else if (payload.contains("loans"))
+        QVector<QJsonObject> readers;
+        for (const auto& v : payload.value("readers").toArray())
+            readers.append(v.toObject());
+        m_loansTab->setReaders(readers);
+    } else if (payload.contains("loans")) {
         m_loansTab->onResponse(payload);
+    }
 }

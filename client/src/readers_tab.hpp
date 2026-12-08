@@ -3,6 +3,7 @@
 #include <QWidget>
 #include <QTableView>
 #include <QStandardItemModel>
+#include <QJsonObject>
 
 class TcpClient;
 
@@ -17,8 +18,16 @@ public slots:
     void onResponse(const QJsonObject& payload);
     void onError(const QString& message);
 
+private slots:
+    void onAdd();
+    void onEdit();
+    void onDelete();
+
 private:
+    int selectedReaderId() const;
+
     TcpClient* m_client;
     QTableView* m_view;
     QStandardItemModel* m_model;
+    QVector<QJsonObject> m_readers;
 };

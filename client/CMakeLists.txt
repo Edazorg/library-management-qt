@@ -10,6 +10,12 @@ add_executable(library_client
     src/readers_tab.hpp
     src/loans_tab.cpp
     src/loans_tab.hpp
+    src/book_dialog.cpp
+    src/book_dialog.hpp
+    src/reader_dialog.cpp
+    src/reader_dialog.hpp
+    src/issue_dialog.cpp
+    src/issue_dialog.hpp
     ../common/protocol.cpp
     ../common/protocol.hpp
 )
