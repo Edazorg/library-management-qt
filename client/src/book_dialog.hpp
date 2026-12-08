@@ -5,6 +5,7 @@
 
 class QLineEdit;
 class QSpinBox;
+class QNetworkAccessManager;
 
 class BookDialog : public QDialog
 {
@@ -15,6 +16,10 @@ public:
     void setBook(const QJsonObject& book);
     QJsonObject book() const;
 
+private slots:
+    void onFillByIsbn();
+    void onNetworkReply();
+
 private:
     QLineEdit* m_title;
     QLineEdit* m_author;
@@ -22,4 +27,5 @@ private:
     QSpinBox* m_year;
     QLineEdit* m_genre;
     QSpinBox* m_totalCopies;
+    QNetworkAccessManager* m_network;
 };
