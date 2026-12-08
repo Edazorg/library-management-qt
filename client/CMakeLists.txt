@@ -1,7 +1,15 @@
 add_executable(library_client
     src/main.cpp
+    src/mainwindow.cpp
+    src/mainwindow.hpp
     src/tcp_client.cpp
     src/tcp_client.hpp
+    src/books_tab.cpp
+    src/books_tab.hpp
+    src/readers_tab.cpp
+    src/readers_tab.hpp
+    src/loans_tab.cpp
+    src/loans_tab.hpp
     ../common/protocol.cpp
     ../common/protocol.hpp
 )
