@@ -9,4 +9,5 @@ find_package(Qt6 REQUIRED COMPONENTS Core Widgets Network Sql Test)
 
 add_subdirectory(server)
 add_subdirectory(client)
+enable_testing()
 add_subdirectory(tests)
